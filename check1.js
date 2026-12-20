@@ -1,0 +1,1 @@
+setTimeout(()=>{const x=document.getElementById("ravLoader");if(x){x.classList.add("finished");setTimeout(()=>x.remove(),550)}},5000)

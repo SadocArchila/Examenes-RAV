@@ -1,0 +1,1 @@
+document.getElementById("ravLoadingLogo").src=document.getElementById("brandLogo").src
