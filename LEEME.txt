@@ -1,0 +1,7 @@
+EXÁMENES RAV - AULA PROPIA
+1. Instala Node.js 20 o superior.
+2. En esta carpeta ejecuta: npm install
+3. Ejecuta: npm start
+4. Abre http://localhost:3000
+5. Crea una sesión en Aula virtual y llamadas. Abre el enlace desde el profesor y compártelo con el estudiante.
+IMPORTANTE: para acceder desde otro dispositivo o Internet, publica esta aplicación en un servidor con HTTPS y WebSockets. El servidor solo coordina conexiones WebRTC. Los datos de alumnos/exámenes siguen en localStorage y NO se sincronizan entre dispositivos. Esta es una demostración, no un sistema de producción: requiere autenticación real, permisos en servidor, almacenamiento compartido y TURN para conectividad fiable. Máximo dos personas por llamada.
