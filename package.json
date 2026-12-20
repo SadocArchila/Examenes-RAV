@@ -1,1 +1,1 @@
-{"name":"rav-waveclass","version":"1.0.0","private":true,"scripts":{"start":"node server.js"},"dependencies":{"ws":"^8.18.0"}}
+{"name":"examenes-rav-sincronizado","version":"1.0.0","private":true,"scripts":{"start":"node server.js"},"engines":{"node":">=20"}}
