@@ -1,7 +1,7 @@
-EXÁMENES RAV - AULA PROPIA
-1. Instala Node.js 20 o superior.
-2. En esta carpeta ejecuta: npm install
-3. Ejecuta: npm start
-4. Abre http://localhost:3000
-5. Crea una sesión en Aula virtual y llamadas. Abre el enlace desde el profesor y compártelo con el estudiante.
-IMPORTANTE: para acceder desde otro dispositivo o Internet, publica esta aplicación en un servidor con HTTPS y WebSockets. El servidor solo coordina conexiones WebRTC. Los datos de alumnos/exámenes siguen en localStorage y NO se sincronizan entre dispositivos. Esta es una demostración, no un sistema de producción: requiere autenticación real, permisos en servidor, almacenamiento compartido y TURN para conectividad fiable. Máximo dos personas por llamada.
+RAV WaveClass: sistema independiente de videollamadas para Exámenes RAV.
+1. Instala Node.js.
+2. Ejecuta npm install y npm start en esta carpeta.
+3. Abre http://localhost:3000/call.html?room=RAVClase1234567890
+4. Abre el mismo enlace en otra pestaña para probar la conexión entre dos participantes.
+5. Para usarlo en Internet, publica el servidor Node.js en un servicio HTTPS compatible con WebSockets.
+Limitaciones: prototipo sin autenticación ni permisos reales; no sincroniza cuentas ni exámenes; requiere TURN para conexiones fiables y medidas de seguridad antes de uso con alumnos.
