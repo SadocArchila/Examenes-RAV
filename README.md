@@ -1,19 +1,30 @@
-# Exámenes RAV · Integración Firebase experimental
+# Exámenes RAV 2.0 · versión candidata para pruebas
 
-Mantiene la interfaz y los módulos originales (exámenes, edición, partitura, resultados, diplomas, Ondas RAV, PDF, PWA). **No está validado para producción ni para datos reales de alumnos.**
+Se conserva la web original de `index 3.html`, con sus exámenes, diplomas, logo, Firebase y PDF. Se añade el botón **Aula Musical RAV 2.0** tras iniciar sesión.
 
-## Configurar
-1. En Firebase Authentication activa Email/Password y crea cuentas de prueba. La cuenta del administrador debe tener el UID configurado en firebase-config.js y firestore.rules.
-2. Publica las reglas de firestore.rules en Firestore Database > Rules. Las reglas son de prototipo y requieren endurecimiento antes de producción.
-3. En el panel original, añade cada alumno con nombre y su **UID de Firebase** en el campo que antes era código. No introduzcas contraseñas en ese campo.
-4. Sube index.html, firebase-config.js, firebase-bridge.js, manifest.webmanifest, sw.js, icon-192.png, icon-512.png a una rama de pruebas de GitHub Pages.
-5. Prueba con dos cuentas ficticias y dos dispositivos. No sustituyas la versión pública antes de probar.
+## Incluido y funcional en navegador
+- Piano de 12 notas, escala y acorde usando Web Audio.
+- Reconocimiento de notas y dictado de tres notas.
+- Metrónomo ajustable de 40 a 220 BPM.
+- Biblioteca de teoría básica.
+- Progreso e insignias de práctica **solo locales**.
+- Calendario personal **solo local**.
+- Ayudante de teoría con respuestas predefinidas, **no IA**.
+- Acceso al sistema original de diplomas y PDF.
 
-## Limitaciones críticas
-- La interfaz antigua se conserva pero no todas sus operaciones son transacciones Firestore; ediciones simultáneas pueden sobrescribirse.
-- Los resultados de alumnos usan documentos por UID y un agregado de administración. La calificación de respuestas musicales y cambios de notas no están completamente sincronizados.
-- Las reglas no validan en profundidad el contenido de las entregas; **un alumno podría falsificar una calificación**. No usar para exámenes reales.
-- Las imágenes incrustadas pueden superar el límite por documento de Firestore. No se ha integrado Cloud Storage.
-- Los documentos de alumnos y exámenes se leen por cualquier usuario autenticado, incluyendo respuestas correctas; se requieren reglas y modelos más estrictos.
-- No se migran automáticamente los datos de localStorage. No hay garantía de uso offline de Firebase.
-- Requiere revisión de permisos, privacidad, pruebas de navegador y sincronización.
+## Pendiente de implementación completa
+- Notificaciones push, temporizadores/fechas límite de exámenes, historial de intentos, corrección protegida en servidor, control de concurrencia, QR verificable y firma digital real, progreso y calendario sincronizados, copias de seguridad automáticas, almacenamiento de imágenes y asistente IA.
+- **Las reglas Firestore incluidas son las existentes y NO protegen suficientemente las calificaciones.** No usar con alumnos reales o exámenes oficiales.
+
+## Cómo probar
+1. Copia tu `firebase-config.js` **actual** y sustituye el archivo de ejemplo incluido. No compartas contraseñas ni claves privadas.
+2. Sube todos los archivos a una rama de pruebas o despliegue de prueba, **no a main**.
+3. No reemplaces las reglas publicadas sin revisarlas y probarlas. `firestore.rules` es copia de las reglas recibidas.
+4. Inicia sesión con una cuenta ficticia y abre `Aula Musical RAV 2.0`.
+5. Prueba piano, oído, metrónomo, dictado, progreso y calendario en Safari y escritorio.
+6. El progreso local no se sincroniza entre dispositivos. El botón de diplomas original permanece disponible.
+
+La sintaxis se comprueba automáticamente, pero las llamadas reales a Firebase, el audio móvil y los flujos de exámenes requieren pruebas manuales. No se ha desplegado a GitHub.
+
+## Corrección del error de acceso
+Si aparece `Cannot read properties of undefined (reading 'login')`, significa que `window.ravCloud` no se ha inicializado. Esta versión muestra un error claro. Comprueba que los tres archivos `firebase-bridge.js`, `firebase-config.js` e `index.html` estén juntos y que la configuración Firebase de **pruebas** sea real. El ZIP incluye deliberadamente valores `REEMPLAZAR`: no sirven para iniciar sesión. Abre las herramientas del navegador para ver errores de carga/importación.
