@@ -14,7 +14,7 @@ window.ravCloud={login:(email,password)=>signInWithEmailAndPassword(auth,email.t
  if(current.uid!==ADMIN_UID){alert('No tienes permisos para modificar estos datos.');return}
  path=doc(db,'ravShared',key);setDoc(path,{items:data}).catch(e=>alert('No se pudo sincronizar: '+e.code));
 }};
-onAuthStateChanged(auth,u=>{clear();current=u;if(!u){window.ravCloudReady?.(null,false);return}
+onAuthStateChanged(auth,u=>{clear();current=u;if(!u){window.rav21CloudReady?.(null);window.ravCloudReady?.(null,false);return}
  const isAdmin=u.uid===ADMIN_UID;
  for(const key of [...names,...(isAdmin?['melodyquiz-submissions']:[])]){
   unsub.push(onSnapshot(doc(db,'ravShared',key),snap=>{cache[key]=snap.exists()?snap.data().items||[]:[];if(key==='melodyquiz-submissions')combine();else notify(key,cache[key]);},e=>console.error('Firebase sync',key,e)));
@@ -22,4 +22,7 @@ onAuthStateChanged(auth,u=>{clear();current=u;if(!u){window.ravCloudReady?.(null
  const q=isAdmin?collection(db,'ravStudentSubmissions'):query(collection(db,'ravStudentSubmissions'),where('__name__','==',u.uid));
  unsub.push(onSnapshot(q,snap=>{mine=snap.docs.flatMap(d=>d.data().items||[]);combine()},e=>console.error('Firebase submissions',e)));
  window.ravCloudReady?.(u,isAdmin);
+ const personal=doc(db,'ravPractice',u.uid);const schedule=doc(db,'ravAgenda',u.uid);
+ const sync={onProgress:fn=>unsub.push(onSnapshot(personal,d=>fn(d.exists()?d.data():{correct:0}),console.error)),onAgenda:fn=>unsub.push(onSnapshot(schedule,d=>fn(d.exists()?d.data().items:[]),console.error)),saveProgress:d=>setDoc(personal,{correct:Math.max(0,Math.min(999999,Number(d.correct)||0))}).catch(console.error),saveAgenda:items=>setDoc(schedule,{items:items.slice(-50)}).catch(console.error)};
+ window.rav21CloudReady?.(sync);
 });

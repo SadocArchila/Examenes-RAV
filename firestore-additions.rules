@@ -1,0 +1,12 @@
+// Añade ESTOS dos match dentro de match /databases/{database}/documents
+// sin borrar las reglas existentes. Son datos de práctica, NO calificaciones oficiales.
+match /ravPractice/{uid} {
+ allow read: if request.auth != null && request.auth.uid == uid;
+ allow create, update: if request.auth != null && request.auth.uid == uid && request.resource.data.keys().hasOnly(['correct']) && request.resource.data.correct is int && request.resource.data.correct >= 0 && request.resource.data.correct <= 999999;
+ allow delete: if false;
+}
+match /ravAgenda/{uid} {
+ allow read: if request.auth != null && request.auth.uid == uid;
+ allow create, update: if request.auth != null && request.auth.uid == uid && request.resource.data.keys().hasOnly(['items']) && request.resource.data.items is list && request.resource.data.items.size() <= 50;
+ allow delete: if false;
+}
