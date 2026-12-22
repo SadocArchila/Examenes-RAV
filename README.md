@@ -1,19 +1,16 @@
-# Exámenes RAV 2.2 · actualización incremental para pruebas
+# Exámenes RAV 2.3 · paquete de evolución de la web ORIGINAL
 
-Se mantiene el sitio original y el módulo 2.1. Se añade un panel de herramientas visible al iniciar sesión:
-- Recordatorios **dentro de la página**, mostrando actividades de la agenda de los próximos 7 días. No son notificaciones push ni se muestran con la web cerrada.
-- Exportación manual a JSON del progreso de práctica y agenda de la cuenta conectada. No incluye exámenes, diplomas ni notas oficiales. No es una copia de seguridad automática ni incluye restauración.
+Parte del `index 3.html` original del usuario y mantiene sus pantallas y el puente Firebase existente. Incluye aula musical, progreso y agenda sincronizados (2.1), recordatorios en página y exportación manual de práctica (2.2), y asistente de teoría musical **local basado en explicaciones predefinidas** (2.3). No es un asistente de IA.
 
-## Instalación segura
-1. Haz copia de tu sitio publicado. Sube esta versión solo a una rama de pruebas y usa un proyecto Firebase de pruebas.
-2. Conserva tu `firebase-config.js` funcional; el incluido es solo ejemplo.
-3. Mantén las reglas existentes y añade `firestore-additions.rules` en el bloque de documentos de Firestore si aún no lo hiciste en 2.1. No reemplaces todas las reglas con ese fragmento.
-4. Sube los archivos juntos, incluyendo `rav21.js` y `rav22.js`. Recarga la página sin caché.
-5. Inicia sesión con una cuenta ficticia, crea una actividad, comprueba recordatorios y descarga el JSON. Prueba la sincronización en otro dispositivo.
+## Uso
+1. Respalda el código de producción y los datos de Firebase. No sustituyas la web pública sin pruebas.
+2. Reemplaza el `firebase-config.js` de ejemplo por tu archivo funcional actual.
+3. Si aún no incorporaste los bloques `firestore-additions.rules` en tu proyecto, revisa e intégralos en las reglas existentes. No reemplaces el conjunto completo.
+4. Publica todos los archivos en una rama de revisión. Prueba acceso, exámenes, resultados, diplomas, aula y exportación desde dos dispositivos.
+5. Revisa `SECURITY_PLAN.md` antes de usar notas oficiales.
 
-## Pendiente
-- Calificaciones oficiales y claves de respuesta seguras: requiere rediseño del almacenamiento y corrección confiable en servidor.
-- Diplomas con QR verificable: requiere servicio de verificación real, no un QR meramente decorativo.
-- Notificaciones push, asistente IA y copias automáticas: no implementados.
-- Las actividades editadas simultáneamente aún pueden sobrescribirse.
-- No se han realizado pruebas con tu Firebase real ni en dispositivos físicos.
+## Alcance y limitaciones
+- No se ha probado en Firebase real, Safari ni dispositivos físicos.
+- No se implementó corrección de notas en servidor, QR verificable, push, IA, ni backups automáticos. Son integraciones con backend que requieren configuración y migración real.
+- El progreso de práctica no equivale a una calificación oficial. Los cambios concurrentes de agenda pueden sobrescribirse.
+- Los recordatorios aparecen solo dentro de la web abierta; el archivo JSON es una exportación manual parcial sin restauración.
