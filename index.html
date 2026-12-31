@@ -86,6 +86,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .template-sample[aria-pressed=true]{box-shadow:0 0 0 2px #b7e5e3}
 @media print{.diploma.template-waves{min-height:175mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
+@media(max-width:600px){#aulaKeys{overflow-x:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x}#aulaKeys button{min-width:43px;min-height:112px;flex-shrink:0}#aula button{touch-action:manipulation}}
 </style><style>
 #ravInstallDialog{position:fixed;inset:0;z-index:9000;background:#082f38b8;display:grid;place-items:center;padding:18px}#ravInstallDialog[hidden]{display:none!important}.rav-install-card{width:min(440px,100%);background:#fff;border:2px solid #a4d9d2;border-radius:22px;padding:28px;text-align:center;box-shadow:0 20px 60px #072b3444}.rav-install-card h2{color:#145d69;margin:10px 0}.rav-install-card p{color:#476a70;line-height:1.5}.rav-install-card img{width:90px;height:90px;object-fit:contain;border-radius:16px}.rav-install-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.rav-install-card .secondary{background:#fff;color:#145d69;border:1px solid #9ecbc9}
 </style><style>
@@ -420,10 +421,74 @@ const style=document.createElement('style');style.textContent=`
 @media(max-width:780px){#ravAula .aulaGrid{grid-template-columns:1fr}#ravAula .aulaHero{padding:21px}#ravAula .aulaCard{padding:17px}#ravAula .piano button{min-width:42px;height:128px}}
 `;document.head.append(style);
 const entry=document.createElement('button');entry.type='button';entry.textContent='🎹 Aula RAV 2.1';entry.hidden=true;entry.style.cssText='display:none!important';
-const pane=document.createElement('section');pane.id='ravAula';pane.hidden=true;pane.innerHTML=`<div class="aulaHero"><div><h2>🎼 Aula Musical RAV</h2><p>Tu espacio para escuchar, practicar y crecer como músico.</p></div><button type="button" id="aulaBack" class="secondary">← Volver al panel</button></div><div class="aulaGrid"><div class="aulaCard"><h3>🎹 Piano de práctica</h3><p>Toca las teclas para explorar las doce notas.</p><div class="piano" id="aulaKeys"></div><p id="aulaPlayed" aria-live="polite">Elige una tecla para comenzar.</p></div><div class="aulaCard"><h3>🎧 Entrena tu oído</h3><p>Escucha la nota y descubre cuál es.</p><div class="aulaRow"><button type="button" id="aulaListen">▶ Escuchar nota</button><button type="button" id="aulaRepeat" class="secondary">↻ Repetir</button></div><div class="aulaRow" style="margin-top:12px"><select id="aulaGuess" aria-label="Seleccionar nota"><option value="">Selecciona una nota</option></select><button type="button" id="aulaCheck">Comprobar</button></div><p id="aulaFeedback" class="aulaMessage" role="status"></p></div><div class="aulaCard"><h3>🥁 Metrónomo</h3><p>Practica con un pulso estable.</p><div class="aulaRow"><label for="aulaBpm">Velocidad</label><input id="aulaBpm" type="number" min="40" max="220" value="80"><span>BPM</span><button type="button" id="aulaMetro">▶ Iniciar</button></div><p id="aulaMetroText" aria-live="polite">Detenido</p></div><div class="aulaCard"><h3>🏆 Tus logros</h3><div class="stat" id="aulaProgress">0 aciertos</div><p id="aulaBadge">Practica para desbloquear insignias.</p></div><div class="aulaCard"><h3>📅 Agenda de estudio</h3><div class="aulaRow"><input id="aulaDate" type="date" aria-label="Fecha"><input id="aulaTask" maxlength="100" placeholder="Actividad" aria-label="Actividad"><button type="button" id="aulaAdd">Añadir</button></div><ul class="aulaList" id="aulaList"></ul></div><div class="aulaCard"><h3>📚 Consejo musical</h3><p>Empieza despacio, mantén el pulso y aumenta la velocidad solo cuando puedas tocar con precisión.</p><p class="aulaMessage" id="aulaMsg" role="status"></p></div></div>`;
+const pane=document.createElement('section');pane.id='ravAula';pane.hidden=true;pane.innerHTML=`<div class="aulaHero"><div><h2>🎼 Aula Musical RAV</h2><p>Tu espacio para escuchar, practicar y crecer como músico.</p></div><button type="button" id="aulaBack" class="secondary">← Volver al panel</button></div><div class="aulaGrid"><div class="aulaCard"><h3>🎹 Piano de práctica</h3><p>Toca las teclas para explorar las doce notas.</p><div class="aulaRow"><label for="ravPianoVolume">🔊 Volumen</label><input id="ravPianoVolume" type="range" min="0" max="100" value="65" step="1" aria-label="Volumen del piano"><output id="ravPianoVolumeText">65 %</output></div><div class="aulaRow"><button type="button" id="ravSavePiano">⬇ Guardar piano para usar sin conexión</button><span id="ravOfflineStatus" role="status">Las muestras se descargan una vez y se guardan en este dispositivo.</span></div><div class="piano" id="aulaKeys"></div><p id="aulaPlayed" aria-live="polite">Elige una tecla para comenzar.</p></div><div class="aulaCard"><h3>🎧 Entrena tu oído</h3><p>Escucha la nota y descubre cuál es.</p><div class="aulaRow"><button type="button" id="aulaListen">▶ Escuchar nota</button><button type="button" id="aulaRepeat" class="secondary">↻ Repetir</button></div><div class="aulaRow" style="margin-top:12px"><select id="aulaGuess" aria-label="Seleccionar nota"><option value="">Selecciona una nota</option></select><button type="button" id="aulaCheck">Comprobar</button></div><p id="aulaFeedback" class="aulaMessage" role="status"></p></div><div class="aulaCard"><h3>🥁 Metrónomo</h3><p>Practica con un pulso estable.</p><div class="aulaRow"><label for="aulaBpm">Velocidad</label><input id="aulaBpm" type="number" min="40" max="220" value="80"><span>BPM</span><button type="button" id="aulaMetro">▶ Iniciar</button></div><p id="aulaMetroText" aria-live="polite">Detenido</p></div><div class="aulaCard"><h3>🏆 Tus logros</h3><div class="stat" id="aulaProgress">0 aciertos</div><p id="aulaBadge">Practica para desbloquear insignias.</p></div><div class="aulaCard"><h3>📅 Agenda de estudio</h3><div class="aulaRow"><input id="aulaDate" type="date" aria-label="Fecha"><input id="aulaTask" maxlength="100" placeholder="Actividad" aria-label="Actividad"><button type="button" id="aulaAdd">Añadir</button></div><ul class="aulaList" id="aulaList"></ul></div><div class="aulaCard"><h3>📚 Consejo musical</h3><p>Empieza despacio, mantén el pulso y aumenta la velocidad solo cuando puedas tocar con precisión.</p><p class="aulaMessage" id="aulaMsg" role="status"></p></div></div>`;
 main.after(entry,pane);const $=id=>document.getElementById(id);const notes=['Do','Do♯','Re','Re♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si'];let audio=null,metro=null,secret=null,answered=false,cloud=null,progress={correct:0},agenda=[];
-function message(t){$('aulaMsg').textContent=t}function sound(i,d=.3){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('audio');audio??=new AC();audio.resume();const osc=audio.createOscillator(),gain=audio.createGain(),now=audio.currentTime;osc.type='triangle';osc.frequency.value=261.626*Math.pow(2,i/12);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.12,now+.015);gain.gain.exponentialRampToValueAtTime(.0001,now+d);osc.connect(gain);gain.connect(audio.destination);osc.start(now);osc.stop(now+d+.02)}catch(e){message('El audio no está disponible en este navegador.')}}
-notes.forEach((n,i)=>{const key=document.createElement('button');key.type='button';key.className=n.includes('♯')?'sharp':'';key.textContent=n;key.onclick=()=>{sound(i);$('aulaPlayed').textContent='♫ '+n};$('aulaKeys').append(key);const opt=document.createElement('option');opt.value=String(i);opt.textContent=n;$('aulaGuess').append(opt)});
+function message(t){$('aulaMsg').textContent=t}
+// Muestras reales de Steinway B (VCSL, CC0). Carga diferida, compatible con Safari/iPhone.
+const pianoSamples=new Map(), pianoPending=new Map();
+const sampleRoots=[60,62,64,66,68,70,72,74,76,78,80,82,84];
+let pianoVolume=.65;
+const volumeSlider=$('ravPianoVolume');
+volumeSlider.addEventListener('input',()=>{pianoVolume=Number(volumeSlider.value)/100;$('ravPianoVolumeText').textContent=volumeSlider.value+' %'});
+const pianoDB=()=>new Promise((resolve,reject)=>{
+ const request=indexedDB.open('RAV_Piano_Offline_v1',1);
+ request.onupgradeneeded=()=>request.result.createObjectStore('samples');
+ request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);
+});
+async function cachedSample(root){
+ const db=await pianoDB();return new Promise((resolve,reject)=>{
+  const tx=db.transaction('samples','readonly');const req=tx.objectStore('samples').get(root);
+  req.onsuccess=()=>{resolve(req.result||null);db.close()};req.onerror=()=>{reject(req.error);db.close()};
+ });
+}
+async function storeSample(root,bytes){
+ const db=await pianoDB();return new Promise((resolve,reject)=>{
+  const tx=db.transaction('samples','readwrite');tx.objectStore('samples').put(bytes,root);
+  tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)};
+ });
+}
+async function sampleBytes(root){
+ let bytes=await cachedSample(root);
+ if(bytes)return bytes;
+ const url='https://raw.githubusercontent.com/StanislavMakhnytskyi/stapiano-samples/main/steinway-b/'+root+'_v3.m4a';
+ const r=await fetch(url);if(!r.ok)throw Error('muestra no disponible');bytes=await r.arrayBuffer();
+ await storeSample(root,bytes);return bytes;
+}
+async function getPianoSample(midi){
+ const root=sampleRoots.reduce((a,b)=>Math.abs(b-midi)<Math.abs(a-midi)?b:a);
+ if(pianoSamples.has(root))return {buffer:pianoSamples.get(root),root};
+ if(!pianoPending.has(root)){
+  pianoPending.set(root,sampleBytes(root).then(b=>audio.decodeAudioData(b.slice(0))).then(buf=>{pianoSamples.set(root,buf);return buf}).finally(()=>pianoPending.delete(root)));
+ }
+ return {buffer:await pianoPending.get(root),root};
+}
+$('ravSavePiano').onclick=async()=>{
+ const btn=$('ravSavePiano'),status=$('ravOfflineStatus');btn.disabled=true;
+ try{
+  for(let i=0;i<sampleRoots.length;i++){
+   status.textContent='Guardando muestras: '+(i+1)+'/'+sampleRoots.length;
+   await sampleBytes(sampleRoots[i]);
+  }
+  status.textContent='✅ Piano guardado. Las muestras funcionarán sin conexión en este dispositivo mientras Safari conserve sus datos.';
+ }catch(e){status.textContent='⚠ No se pudieron guardar todas las muestras. Reinténtalo con Internet.'}
+ finally{btn.disabled=false}
+};
+async function sound(i,d=2.5){
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)throw Error('Audio no compatible');
+  audio??=new AC();await audio.resume();
+  const midi=60+i;
+  const {buffer,root}=await getPianoSample(midi);
+  const src=audio.createBufferSource(),gain=audio.createGain();
+  src.buffer=buffer;src.playbackRate.value=Math.pow(2,(midi-root)/12);
+  const t=audio.currentTime;gain.gain.setValueAtTime(Math.max(.00001,pianoVolume),t);
+  gain.gain.setValueAtTime(Math.max(.00001,pianoVolume),t+Math.min(d,1.7));
+  gain.gain.exponentialRampToValueAtTime(.001,t+Math.min(d,1.7)+.25);
+  src.connect(gain);gain.connect(audio.destination);src.start(t);src.stop(t+Math.min(d,1.7)+.3);
+ }catch(e){message('No se pudo reproducir la muestra. Si vas a usar el piano sin Internet, primero pulsa «Guardar piano para usar sin conexión».');}
+}
+[...notes,...notes,'Do'].forEach((n,i)=>{const key=document.createElement('button');key.type='button';key.className=n.includes('♯')?'sharp':'';key.textContent=n+(i===24?' 6':i>=12?' 5':' 4');key.style.touchAction='manipulation';key.onclick=()=>{sound(i);$('aulaPlayed').textContent='♫ '+n};$('aulaKeys').append(key);const opt=document.createElement('option');opt.value=String(i);opt.textContent=n;if(i<12)$('aulaGuess').append(opt)});
 $('aulaListen').onclick=()=>{secret=Math.floor(Math.random()*12);answered=false;$('aulaGuess').value='';sound(secret);$('aulaFeedback').textContent='Escucha y selecciona la nota.'};$('aulaRepeat').onclick=()=>{if(secret===null){$('aulaFeedback').textContent='Primero inicia una nota.';return}sound(secret)};
 $('aulaCheck').onclick=()=>{if(secret===null||answered){$('aulaFeedback').textContent='Escucha una nota nueva para continuar.';return}if($('aulaGuess').value===''){$('aulaFeedback').textContent='Selecciona una nota.';return}answered=true;if(Number($('aulaGuess').value)===secret){progress.correct=(Number(progress.correct)||0)+1;renderProgress();cloud?.saveProgress(progress);$('aulaFeedback').textContent='✅ ¡Excelente! Respuesta correcta.'}else{$('aulaFeedback').textContent='Era '+notes[secret]+'. ¡Sigue practicando!'}};
 function renderProgress(){const n=Math.max(0,Number(progress.correct)||0);$('aulaProgress').textContent=n+' aciertos';$('aulaBadge').textContent=n>=10?'🏆 Maestro del oído':n>=5?'🥈 Constancia musical':n>=1?'🎵 Primera nota acertada':'Practica para desbloquear insignias.'}
@@ -438,4 +503,5 @@ const badge=$('badge');if(badge)new MutationObserver(()=>{const logged=!badge.cl
 
 </script><script>
 (()=>{'use strict';const shell=document.getElementById('ravShell'),badge=document.getElementById('badge'),nav=document.getElementById('ravNav');if(!shell||!badge||!nav)return;const sections=['home','students','editor','permissions','player','results','diplomas'];function refresh(){const logged=!badge.classList.contains('hidden');shell.classList.toggle('noNav',!logged);const isAdmin=!document.getElementById('studentsButton').classList.contains('hidden');nav.querySelectorAll('[data-admin]').forEach(b=>b.hidden=!isAdmin);let active=sections.find(id=>!document.getElementById(id)?.classList.contains('hidden'));nav.querySelectorAll('button').forEach(b=>{const a=b.dataset.action;b.setAttribute('aria-current',a==='home'&&active==='home'||a==='new'&&active==='editor'||a==='studentsButton'&&active==='students'||a==='resultsButton'&&active==='results'||a==='diplomasButton'&&active==='diplomas'?'page':'false')})}nav.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b)return;const action=b.dataset.action;if(action==='home'){document.querySelector('#students .back, #editor .back, #results .back, #diplomas .back, #player .back, #permissions .back')?.click();if(!document.getElementById('home').classList.contains('hidden'))return;document.querySelector('section:not(.hidden) .back')?.click()}else if(action==='aula'){const entry=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('Aula RAV 2.1'));window.ravOpenAula?.()}else{const target=document.getElementById(action);if(target&&!target.classList.contains('hidden'))target.click()}setTimeout(refresh,100)});const observer=new MutationObserver(()=>{if(!shell.dataset.refreshing){shell.dataset.refreshing='1';requestAnimationFrame(()=>{refresh();delete shell.dataset.refreshing})}});observer.observe(document.querySelector('main'),{subtree:true,attributes:true,attributeFilter:['class']});observer.observe(badge,{attributes:true,attributeFilter:['class']});refresh();})();
-</script></body></html>
+</script><!-- Piano: Steinway B, Versilian Community Sample Library, CC0. Muestras distribuidas por StaPiano. -->
+</body></html>
